@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- © 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Xgo Design System Generator — v1.0</title>
+<title>Xgo Design System Generator — v1000.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f172a;color:#e2e8f0}
 header{padding:14px 16px;background:#1e293b;position:sticky;top:0;z-index:5}h1{font-size:19px;margin:0}h1 small{color:#94a3b8;font-weight:400}
@@ -25,9 +25,28 @@ button.secondary{background:#334155}button.ghost{background:transparent;border:1
 #preview .btn{display:inline-block;padding:10px 18px;border-radius:999px;color:#fff;font-weight:700;margin-top:10px}
 .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;background:#e2e8f0;color:#111;margin:2px}
 footer{position:fixed;bottom:0;left:0;right:0;background:#1e293b;border-top:1px solid #334155;padding:10px;text-align:center;font-size:12px;color:#94a3b8}
-</style></head>
+</style><style id="xgo-spec-style">
+/* Xgo new specifications v1000.0 (28 Dec 2026): left icon rail, phone-first, no overflow */
+html{overflow-x:hidden}
+body{padding-left:56px !important}
+img,canvas,video,iframe,svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.xgo-rail{position:fixed;left:0;top:0;bottom:0;width:52px;z-index:9999;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 4px;overflow-y:auto;overflow-x:hidden;background:#070d18;border-right:1px solid #1e3a5f;box-sizing:border-box;scrollbar-width:thin}
+.xgo-rail button{flex:0 0 auto;width:42px;height:42px;border-radius:10px;border:1px solid #1e3a5f;background:#0b1626;color:#7dd3fc;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.xgo-rail button:hover,.xgo-rail button:focus-visible{background:#12325a;color:#fff;outline:2px solid #38bdf8;outline-offset:1px}
+.xgo-ver{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:999px;background:#0b2a4a;color:#7dd3fc;border:1px solid #1e5a8a;font-size:12px;font-weight:700;letter-spacing:.04em}
+.xgo-spec-help{box-sizing:border-box;width:calc(100% - 24px);max-width:960px;margin:18px auto;padding:16px 18px;background:#0b1220;color:#e2e8f0;border:1px solid #1e3a5f;border-radius:14px;line-height:1.55;font-size:15px;text-align:left}
+.xgo-spec-help h2{margin:0 0 8px;font-size:19px;color:#fff}
+.xgo-spec-help h3{margin:14px 0 6px;font-size:15px;color:#7dd3fc}
+.xgo-spec-help ol{margin:6px 0;padding-left:22px}
+.xgo-spec-help p{margin:6px 0}
+pre{overflow-x:auto;max-width:100%}
+.table-wrap{overflow-x:auto;max-width:100%}
+@media print{.xgo-rail,.xgo-spec-help{display:none !important}body{padding-left:0 !important}}
+</style>
+</head>
 <body>
-<header><h1>Xgo Design System Generator <small>v1.0 — one design, 20+ versions</small></h1></header>
+<header><h1>Xgo Design System Generator <small>v1000.0 — one design, 20+ versions</small></h1><span class="xgo-ver">v1000.0</span></header>
 <main>
 <div class="card">
 <label for="business">Business / site name</label><input id="business" value="Coastal Café">
@@ -54,7 +73,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#1e293b;border-top:1px 
 
 <div class="card"><h2 style="margin:0 0 8px">Versions (<span id="varCount">0</span>)</h2><div class="grid" id="versions"></div></div>
 <p style="color:#94a3b8;font-size:13px">Original Xgo design system. Colours, fonts and images are generated in-app (CSS gradients / initials) — no external images, no copied designs. Exported HTML is a standalone single file you can use or sell as a starting template.</p>
-</main><footer>Xgo Design System Generator v1.0 · Original designs only · Demo / starter templates</footer>
+</main><footer>Xgo Design System Generator v1000.0 · Original designs only · Demo / starter templates</footer>
 <script>
 const PALETTES=[["#f97316","#fff7ed","#1e293b"],["#0ea5e9","#f0f9ff","#0f172a"],["#10b981","#ecfdf5","#111827"],["#8b5cf6","#f5f3ff","#1e1b4b"],["#ec4899","#fdf2f8","#1f2937"],["#eab308","#fefce8","#1c1917"],["#ef4444","#fef2f2","#1f2937"],["#14b8a6","#f0fdfa","#134e4a"],["#6366f1","#eef2ff","#1e1b4b"],["#f43f5e","#fff1f2","#881337"],["#84cc16","#f7fee7","#1a2e05"],["#06b6d4","#ecfeff","#164e63"]];
 const FONTS=[["Georgia, serif","system-ui, sans-serif"],["system-ui, sans-serif","Georgia, serif"],["'Trebuchet MS', sans-serif","system-ui, sans-serif"],["Verdana, sans-serif","Georgia, serif"],["'Courier New', monospace","system-ui, sans-serif"],["Georgia, serif","Verdana, sans-serif"]];
@@ -94,10 +113,61 @@ function showFavourites(){renderVersions(versions.filter(v=>v.fav));}
 function showAll(){renderVersions();}
 function buildHTML(v){
  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${v.biz}</title><style>body{margin:0;font-family:${v.font[1]};background:${v.bg};color:${v.text}}header{padding:48px 20px;text-align:center}h1{color:${v.accent};font-family:${v.font[0]}}a.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:${v.accent};color:#fff;text-decoration:none;font-weight:700}section{padding:24px 20px;max-width:800px;margin:auto}</style></head><body><header><h1>${v.biz}</h1><p>${v.headline}</p><p>${v.tag}</p><a class="btn" href="#contact">Get started</a></header>${v.sections.includes('features')?'<section><h2>Features</h2><p>Fast · Local · Friendly</p></section>':''}${v.sections.includes('pricing')?'<section><h2>Pricing</h2><p>$19 Starter · $49 Pro · $99 Business</p></section>':''}${v.sections.includes('gallery')?'<section><h2>Gallery</h2><p>Gradient gallery tiles</p></section>':''}${v.sections.includes('contact')?'<section id="contact"><h2>Contact</h2><p>hello@example.com</p></section>':''}<footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+
 </body></html>`;
 }
 function exportHTML(){if(!selected){alert('Generate and select a version first.');return;}const h=buildHTML(selected);document.getElementById('exportOut').value=h;const b=new Blob([h],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(selected.biz||'site').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+selected.name.toLowerCase().replace(' ','-')+'.html';a.click();}
 function copyHTML(){const t=document.getElementById('exportOut');if(!t.value)exportHTML();t.select();try{document.execCommand('copy')}catch(e){}}
 if(typeof module!=='undefined')module.exports={generate,buildHTML};
 generate();
-</script></body></html>
+</script>
+<nav class="xgo-rail" aria-label="Xgo Design System Generator sections">
+  <button type="button" data-xgo-target="top" title="Top" aria-label="Scroll to top">⌂</button>
+  <button type="button" data-xgo-target="0" title="Preview — selected version" aria-label="Go to section: Preview — selected version">▦</button>
+  <button type="button" data-xgo-target="1" title="Versions (0)" aria-label="Go to section: Versions (0)">◉</button>
+  <button type="button" data-xgo-target="help" title="Help, limits and privacy" aria-label="Go to help, limits and privacy">?</button>
+</nav>
+<section class="xgo-spec-help" id="xgo-help" aria-label="Help, honest limits and privacy">
+  <h2>Xgo Design System Generator <span class="xgo-ver">v1000.0</span></h2>
+  <p>Use the icon rail on the left to jump between sections on your phone — every button works. This is a separate, single-purpose Xgo package.</p>
+  <h3>How to use</h3>
+  <ol>
+    <li>Enter a business/site name and tagline, pick a base layout and the sections to include.</li>
+    <li>Choose 20, 24 or 30 versions and tap Generate to compare colour/font/headline variations.</li>
+    <li>Select a version to preview it, and star favourites to compare side by side.</li>
+    <li>Export the chosen version as a standalone HTML file, or copy the HTML.</li>
+  </ol>
+  <h3>Honest limits</h3>
+  <p>Starter templates only, not a finished custom website. Exported HTML needs your real content, images and links checked before selling or publishing. No hosting, domain or payments included.</p>
+  <h3>Local &amp; privacy</h3>
+  <p>Local only: designs are generated in this browser from CSS gradients/initials — no external images, no account and no network calls.</p>
+  <p>© Joel Garland / Xgo — All Rights Reserved. Ask first / open an issue before coding; pull requests only, at least one approval, and moelzy merges.</p>
+</section>
+
+<script>
+/* Xgo v1000.0 left icon rail: every button scrolls to top, a section, or help */
+(function(){
+  function go(el){
+    if(!el){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}return;}
+    var panel=el.closest?el.closest('[id^="panel-"],[id^="tab-"]'):null;
+    if(panel){
+      var key=panel.id.replace(/^(panel|tab)-/,'');
+      var tab=document.querySelector('[data-tab="'+key+'"]')||document.getElementById('tab'+key.charAt(0).toUpperCase()+key.slice(1));
+      if(tab&&el.offsetParent===null){try{tab.click();}catch(e){}}
+    }
+    if(el.offsetParent===null){var vis=heads.filter(function(h){return h.offsetParent!==null;})[0];if(vis&&vis!==el)el=vis;}
+    try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){try{el.scrollIntoView();}catch(e2){}}
+  }
+  var heads=Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){return !h.closest('#xgo-help');});
+  document.querySelectorAll('.xgo-rail button[data-xgo-target]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.getAttribute('data-xgo-target');
+      if(t==='top'){go(null);}
+      else if(t==='help'){go(document.getElementById('xgo-help'));}
+      else{go(heads[parseInt(t,10)]||null);}
+    });
+  });
+})();
+</script>
+
+</body></html>
